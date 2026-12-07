@@ -15,7 +15,7 @@ app.use(bodyParser.json());
 const db = mysql.createConnection({
   host: 'localhost',
   user: 'root',  // Change this as per your MySQL credentials
-  password: 'YOUR_PASSWORD',  // MySQL password (replace with your password)
+  password: '',  // MySQL password (replace with your password)
   database: 'hostel_feedback',  // Your database name
 });
 
