@@ -1,5 +1,6 @@
 
 
+require('dotenv').config();
 const express = require('express');
 const bodyParser = require('body-parser');
 const mysql = require('mysql2');
@@ -15,7 +16,7 @@ app.use(bodyParser.json());
 const db = mysql.createConnection({
   host: 'localhost',
   user: 'root',  // Change this as per your MySQL credentials
-  password: '',  // MySQL password (replace with your password)
+  password: process.env.DB_PASSWORD || '',  // set DB_PASSWORD in .env
   database: 'hostel_feedback',  // Your database name
 });
 
