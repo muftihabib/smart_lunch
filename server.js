@@ -5,6 +5,9 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const mysql = require('mysql2');
 const path = require('path');
+const bcrypt = require('bcryptjs');
+// Used so a missing username costs the same time as a wrong password
+const DUMMY_HASH = bcrypt.hashSync('dummy-password', 10);
 
 const app = express();
 const port = 3000;
@@ -359,12 +362,21 @@ app.post('/adminlogin', (req, res) => {
   const { username, password } = req.body;
 
   // SQL query to check the login credentials
-  const query = 'SELECT * FROM admins WHERE username = ? AND password = ?';
-  db.query(query, [username, password], (err, results) => {
+  if (typeof username !== 'string' || typeof password !== 'string') {
+    return res.status(400).send('Invalid request.');
+  }
+
+  // Look up by username only; the password is verified against the bcrypt hash
+  const query = 'SELECT * FROM admins WHERE username = ?';
+  db.query(query, [username], (err, rows) => {
     if (err) {
       console.error('Error fetching data: ' + err.stack);
       return res.status(500).send('An error occurred. Please try again.');
     }
+
+    const hash = rows.length > 0 ? rows[0].password : DUMMY_HASH;
+    const match = bcrypt.compareSync(password, hash);
+    const results = match && rows.length > 0 ? rows : [];
 
     if (results.length > 0) {
       // User found, redirect to the respective admin page
