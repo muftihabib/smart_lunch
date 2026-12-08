@@ -61,4 +61,6 @@ This reduces canteen crowding, saves time, and ensures efficient lunch delivery.
 
 ## 🌐 GitHub Pages
 
+🔗 **Live demo:** https://muftihabib.github.io/smart_lunch/
+
 GitHub Pages serves static files only, so the Express server, MySQL, admin login, feedback and order endpoints do **not** work there. Pages can only show the static front end as a demo. For the full app, run it locally or on a host that supports Node.js and MySQL. The `.nojekyll` file disables the Jekyll build.
